@@ -5,7 +5,7 @@
  */
 (function (w, d) {
   var cfg = w.SAVINGCARQUOTES_CALL || {};
-  var number = String(cfg.trackingNumber || "TRACKING_NUMBER_PLACEHOLDER");
+  var number = String(cfg.trackingNumber || "");
   var tag = String(cfg.ringbaTag || "");
 
   function esc(value) {
@@ -67,7 +67,7 @@
       }
     }, true);
 
-    var placeholder = tag === "RINGBA_TAG_PLACEHOLDER" || tag === "";
+    var placeholder = tag === "";
     var safeId = /^[A-Za-z0-9_-]{8,80}$/.test(tag);
     if (!placeholder && safeId && !navigator.globalPrivacyControl) {
       var script = d.createElement("script");
